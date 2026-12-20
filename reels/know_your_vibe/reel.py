@@ -2,6 +2,9 @@
 
 AROLL = "src/aroll.mp4"
 SRT = None
+ASR_JSON = "build/asr_cut.json"
+WORD_FIX = {(14, "psychometric"): 25.77, (17, "Kundli"): 34.19, (17, "whatever"): 34.36, (17, "you"): 34.55,
+            (20, "like"): 43.29, (20, "MBTI"): 43.59, (20, "and", 1): 44.22, (20, "it", 0): 44.31}   # ASR timing fixes
 LINES = [  # offline transcript (Whisper) — lines marked ? to confirm with Neha
     "I'm at that age where my mom is going to make matrimony profiles for me.",
     "And let's be honest,",
@@ -69,8 +72,15 @@ POPS = [
 BROLL = [
     # dict(src="src/04_scroll.mov", at=("cut", 2), until=("cut", 3), start=0.0, speed=1.0, width=620, y=800, cap_y=1445),
 ]
-WEIGHTED = [
-    # (line, first word, n words, centre x, centre y)   negative y = one row
+WEIGHTED = [   # (line, first word, n words, centre x, centre y)   negative y = one row
+    (3, "horoscope?", 1, 540, -1380),
+    (5, "core", 2, 540, -1380),
+    (8, "zero", 2, 540, -1380),
+    (13, "Gen", 2, 540, -1380),
+    (14, "psychometric", 2, 540, 1360),
+    (20, "Know", 3, 540, -1380),
+    (20, "MBTI", 1, 540, -1380),
+    (23, "VIBE", 1, 540, -1380),
 ]
 URL = ""                         # leave empty if the reel doesn't end on a link
 URL_AT = ("w", 0, "here")
