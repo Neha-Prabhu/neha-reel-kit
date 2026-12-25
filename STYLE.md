@@ -52,7 +52,7 @@
   action the line names (opening a profile, tapping Apply), each at near-real speed (1-2x).
 - Intro card (optional, only if the series uses one): stop-motion desk, label pop (e.g. "Day 5") + typed title; themed props allowed.
 - URL pops above her head on "here it is" — no typing sound. Hold last frame ~1.3 s.
-- No text hook unless she supplies the words. Zoom cuts: optional, she preferred without so far.
+- No text hook unless she supplies the words. Zoom cuts: optional; on know_your_vibe (GRWM talking reel) she asked for them — 1.15x on alternate lines, anchored on her face. Tight cuts: no breath pad after the last word (she sees the glance away) — tail at last word +~0.05 s, then check edge frames.
 
 **Process**
 - Rough cut first (pacing only) → full edit → one consolidated feedback round.

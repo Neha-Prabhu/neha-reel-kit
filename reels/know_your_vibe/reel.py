@@ -3,8 +3,7 @@
 AROLL = "src/aroll.mp4"
 SRT = None
 ASR_JSON = "build/asr_cut.json"
-WORD_FIX = {(14, "psychometric"): 25.77, (17, "Kundli"): 34.19, (17, "whatever"): 34.36, (17, "you"): 34.55,
-            (20, "like"): 43.29, (20, "MBTI"): 43.59, (20, "and", 1): 44.22, (20, "it", 0): 44.31}   # ASR timing fixes
+WORD_FIX = {(14, 'psychometric'): 24.19, (17, 'Kundli'): 32.32, (17, 'whatever'): 32.49, (17, 'you'): 32.68, (20, 'like'): 41.12, (20, 'MBTI'): 41.42, (20, 'and', 1): 42.05, (20, 'it', 0): 42.14}   # ASR timing fixes
 LINES = [  # offline transcript (Whisper) — lines marked ? to confirm with Neha
     "I'm at that age where my mom is going to make matrimony profiles for me.",
     "And let's be honest,",
@@ -32,42 +31,42 @@ LINES = [  # offline transcript (Whisper) — lines marked ? to confirm with Neh
     "or you can type VIBE and I'll send it to you.",   # ? keyword
 ]
 
-SEGS = [  # (source start, source end, speed) — one per spoken line; tails cut at ~-58 dB + breath
-    (0.2, 3.36, 1.1),
-    (3.66, 4.74, 1.2),
-    (4.78, 6.87, 1.1),
-    (6.89, 9.05, 1.1),
-    (9.28, 12.0, 1.1),
-    (12.19, 14.07, 1.1),
-    (14.23, 16.04, 1.1),
-    (16.43, 17.66, 1.1),
-    (17.68, 20.05, 1.1),
-    (20.7, 24.3, 1.1),
-    (24.36, 25.55, 1.1),
+SEGS = [  # (source start, source end, speed) — tight: voice onset -0.04 s, tail at last word +~0.05 s, no breath pad
+    (0.21, 3.24, 1.1),
+    (3.67, 4.65, 1.2),
+    (4.8, 6.76, 1.1),
+    (6.89, 8.92, 1.1),
+    (9.28, 11.88, 1.1),
+    (12.2, 13.9, 1.1),
+    (14.26, 15.91, 1.1),
+    (16.43, 17.57, 1.1),
+    (17.7, 20.05, 1.1),
+    (20.71, 24.08, 1.1),
+    (24.38, 25.38, 1.1),
     (25.96, 27.35, 1.1),
-    (27.72, 29.28, 1.1),
-    (29.39, 31.12, 1.1),
-    (31.24, 35.49, 1.2),     # list line
-    (35.89, 38.05, 1.1),
-    (38.24, 40.85, 1.1),
-    (41.04, 43.4, 1.2),      # throwaway list
-    (43.53, 48.02, 1.1),
-    (48.09, 49.78, 1.1),
-    (49.8, 56.26, 1.1),      # 56.4-56.9 = clip/click noise, dropped
-    (56.99, 59.32, 1.1),
-    (59.73, 62.1, 1.1),
-    (62.31, 64.26, 1.1),     # recording ends at 64.27
+    (27.72, 29.2, 1.1),
+    (29.4, 30.95, 1.1),
+    (31.25, 35.43, 1.2),     # list line
+    (35.91, 37.92, 1.1),
+    (38.25, 40.76, 1.1),
+    (41.05, 43.23, 1.2),     # throwaway list
+    (43.54, 47.9, 1.1),
+    (48.09, 49.73, 1.1),
+    (49.8, 56.26, 1.1),
+    (57.0, 59.08, 1.1),     # tail trimmed before her hands go to her hair
+    (59.75, 62.02, 1.1),
+    (62.31, 64.17, 1.1),     # recording ends at 64.27
 ]
 
 WALL = None                      # B-roll wall: None = brand blue; or a texture in assets/textures (e.g. "orange_soft.jpg")
 INTRO = None                     # optional intro card, e.g.:
 # INTRO = dict(line=2, frames="build/intro_frames", label="Day 6", title="Series title here", bg=(112, 136, 178))
 #   line = index of the spoken line it covers; frames from assets/intro/build_intro.py
-HOOK_END = None                  # time the hook pops clear (captions stay centred until then)
+HOOK_END = ("cut", 1)            # text hook "Matrimony / for GenZ" clears at the cut into line 2
 
 POPS = [
-    # dict(img="img/01_hook_x.png", w=330, r=22, at=0.06, until=("w", 0, "are"), x=225, y=1130),
-    # dict(img="img/06_x_sticker.png", w=300, outline=10, at=("w", 6, "this"), until=("cut", 6), x=225, y=840),
+    # text hook on frame 1, no pop sound: "Matrimony" big, "for GenZ" right-aligned under it, top zone
+    dict(img="img/00_hook_text.png", at=0, until=("cut", 1), x=540, y=300, sfx=False),
 ]
 BROLL = [
     # dict(src="src/04_scroll.mov", at=("cut", 2), until=("cut", 3), start=0.0, speed=1.0, width=620, y=800, cap_y=1445),
@@ -85,4 +84,5 @@ WEIGHTED = [   # (line, first word, n words, centre x, centre y)   negative y = 
 URL = ""                         # leave empty if the reel doesn't end on a link
 URL_AT = ("w", 0, "here")
 HOLD = 1.3
-ZOOMS = []                       # optional hard punch-ins: (at, until, 1.18)
+ZOOMS = [(("cut", L - 1), ("cut", L) if L < 23 else 999, 1.15) for L in [1, 3, 6, 8, 11, 13, 15, 17, 19, 21, 23]]   # hard punch-ins on alternate lines, hide the jump cuts
+ZOOM_ANCHOR = (540, 740)         # her face
