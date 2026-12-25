@@ -65,7 +65,7 @@ INTRO = None                     # optional intro card, e.g.:
 HOOK_END = ("cut", 1)            # text hook "Matrimony / for GenZ" clears at the cut into line 2
 
 POPS = [
-    # text hook: white Margarine "Matrimony" + Diagramm "for GenZ" in a lilac-outline chip, right-aligned, no pop sound
+    # text hook: lilac-pink Poppins Bold "Matrimony" + white Margarine "for GenZ" (no chip), right-aligned, no pop sound
     dict(img="img/00_hook_text.png", at=0, until=("cut", 1), x=540, y=300, sfx=False),
     # report screenshot (vibe identity card, status bar + CTA/browser bar cropped) lands on "this", stays to the end
     dict(img="img/21_report_identity_crop.png", at=("w", 21, "this"), until=999, x=850, y=930, w=410, r=28),
