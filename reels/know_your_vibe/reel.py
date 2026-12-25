@@ -3,7 +3,7 @@
 AROLL = "src/aroll.mp4"
 SRT = None
 ASR_JSON = "build/asr_cut.json"
-WORD_FIX = {(14, 'psychometric'): 21.99, (17, 'Kundli'): 29.38, (17, 'whatever'): 29.54, (17, 'you'): 29.71, (20, 'like'): 37.38, (20, 'MBTI'): 37.65, (20, 'and', 1): 38.23, (20, 'it', 0): 38.31}   # ASR timing fixes
+WORD_FIX = {(14, 'psychometric'): 23.96, (17, 'Kundli'): 31.99, (17, 'whatever'): 32.16, (17, 'you'): 32.35, (20, 'like'): 40.7, (20, 'MBTI'): 41.0, (20, 'and', 1): 41.63, (20, 'it', 0): 41.72}   # ASR timing fixes
 LINES = [  # offline transcript (Whisper) — lines marked ? to confirm with Neha
     "I'm at that age where my mom is going to make matrimony profiles for me.",
     "And let's be honest,",
@@ -31,31 +31,31 @@ LINES = [  # offline transcript (Whisper) — lines marked ? to confirm with Neh
     "or you can type VIBE and I'll send it to you.",   # ? keyword
 ]
 
-SEGS = [  # (source start, source end, speed) — tight: voice onset -0.04 s, tail at last word +~0.05 s, no breath pad; base 1.21x (1.1 x 1.1), lists 1.32x
-    (0.21, 3.24, 1.21),
-    (3.67, 4.65, 1.32),
-    (4.8, 6.76, 1.21),
-    (6.89, 8.92, 1.21),
-    (9.28, 11.88, 1.21),
-    (12.2, 13.9, 1.21),
-    (14.26, 15.91, 1.21),
-    (16.43, 17.57, 1.21),
-    (17.7, 20.05, 1.21),
-    (20.71, 24.08, 1.21),
-    (24.38, 25.38, 1.21),
-    (25.96, 27.35, 1.21),
-    (27.72, 29.2, 1.21),
-    (29.4, 30.95, 1.21),
-    (31.25, 35.43, 1.32),     # list line
-    (35.91, 37.92, 1.21),
-    (38.25, 40.76, 1.21),
-    (41.05, 43.23, 1.32),     # throwaway list
-    (43.54, 47.9, 1.21),
-    (48.09, 49.73, 1.21),
-    (49.8, 56.26, 1.21),
-    (57.0, 59.08, 1.21),     # tail trimmed before her hands go to her hair
-    (59.75, 62.02, 1.21),
-    (62.31, 64.17, 1.21),     # recording ends at 64.27
+SEGS = [  # (source start, source end, speed) — tight: voice onset -0.04 s, tail at last word +~0.05 s, no breath pad; base 1.11x, lists 1.22x
+    (0.21, 3.24, 1.11),
+    (3.67, 4.65, 1.22),
+    (4.8, 6.76, 1.11),
+    (6.89, 8.92, 1.11),
+    (9.28, 11.88, 1.11),
+    (12.2, 13.9, 1.11),
+    (14.26, 15.91, 1.11),
+    (16.43, 17.57, 1.11),
+    (17.7, 20.05, 1.11),
+    (20.71, 24.08, 1.11),
+    (24.38, 25.38, 1.11),
+    (25.96, 27.35, 1.11),
+    (27.72, 29.2, 1.11),
+    (29.4, 30.95, 1.11),
+    (31.25, 35.43, 1.22),     # list line
+    (35.91, 37.92, 1.11),
+    (38.25, 40.76, 1.11),
+    (41.05, 43.23, 1.22),     # throwaway list
+    (43.54, 47.9, 1.11),
+    (48.09, 49.73, 1.11),
+    (49.8, 56.26, 1.11),
+    (57.0, 59.08, 1.11),     # tail trimmed before her hands go to her hair
+    (59.75, 62.02, 1.11),
+    (62.31, 64.17, 1.11),     # recording ends at 64.27
 ]
 
 WALL = None                      # B-roll wall: None = brand blue; or a texture in assets/textures (e.g. "orange_soft.jpg")
@@ -67,6 +67,8 @@ HOOK_END = ("cut", 1)            # text hook "Matrimony / for GenZ" clears at th
 POPS = [
     # text hook (site theme, Poppins): white "Matrimony" + lilac-outline "for GenZ" chip, right-aligned, no pop sound
     dict(img="img/00_hook_text.png", at=0, until=("cut", 1), x=540, y=300, sfx=False),
+    # report screenshot (vibe identity card, status bar + CTA/browser bar cropped) lands on "this", stays to the end
+    dict(img="img/21_report_identity_crop.png", at=("w", 21, "this"), until=999, x=850, y=930, w=410, r=28),
 ]
 BROLL = [
     # dict(src="src/04_scroll.mov", at=("cut", 2), until=("cut", 3), start=0.0, speed=1.0, width=620, y=800, cap_y=1445),

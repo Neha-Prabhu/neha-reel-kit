@@ -24,6 +24,8 @@ SAFE_BOTTOM = int(H * 0.80) - 20
 CAP_Y = 1400
 
 
+CAP_FONT = [F_DIA, 1.0]   # caption + weighted-word font; spec CAP_FONT = (path, size scale)
+
 class Reel:
     def __init__(self, spec):
         self.s = spec
@@ -38,6 +40,7 @@ class Reel:
         self.url_t = self.T(spec.URL_AT) if spec.get("URL") else None
         self.url = url_bar(spec.URL) if spec.get("URL") else None
         self.hold = spec.get("HOLD", 1.3)
+        if spec.get("CAP_FONT"): CAP_FONT[:] = [os.path.join(os.path.dirname(F_DIA), spec.get("CAP_FONT")[0]), spec.get("CAP_FONT")[1]]   # file name in assets/fonts
         self.zooms = [(self.T(a), self.T(b), z) for a, b, z in spec.get("ZOOMS", [])]
         self.slow = self._slow_zooms(spec.get("SLOW_ZOOM"))
         self._kinetic()
@@ -233,7 +236,7 @@ class Reel:
     # ---------- captions ----------
     def _cap(self, text, _c={}):
         if text not in _c:
-            f = font(F_DIA, 60); tw = int(f.getlength(text)) + 40
+            f = font(CAP_FONT[0], int(60 * CAP_FONT[1])); tw = int(f.getlength(text)) + 40
             im = Image.new("RGBA", (tw, 110), (0, 0, 0, 0))
             ImageDraw.Draw(im).text((tw // 2, 20), text, font=f, fill=WHITE, anchor="ma")
             _c[text] = soft(im.crop(im.getbbox()))
@@ -241,7 +244,7 @@ class Reel:
 
     @staticmethod
     def _big(t_, size=112):
-        f = font(F_DIA, size); asc, desc = f.getmetrics()
+        f = font(CAP_FONT[0], int(size * CAP_FONT[1])); asc, desc = f.getmetrics()
         im = Image.new("RGBA", (int(f.getlength(t_)) + 40, asc + desc + 10), (0, 0, 0, 0))
         ImageDraw.Draw(im).text((20, asc), t_, font=f, fill=BUTTER, anchor="ls")
         bb = im.getbbox(); im = im.crop((bb[0], max(0, bb[1] - 4), bb[2], min(im.height, bb[3] + 4)))
