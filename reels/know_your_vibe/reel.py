@@ -65,8 +65,8 @@ INTRO = None                     # optional intro card, e.g.:
 HOOK_END = ("cut", 1)            # text hook "Matrimony / for GenZ" clears at the cut into line 2
 
 POPS = [
-    # text hook on frame 1, no pop sound: "Matrimony" big, "for GenZ" right-aligned under it, top zone
-    # dict(img="img/00_hook_text.png", at=0, until=("cut", 1), x=540, y=300, sfx=False),
+    # text hook (site theme, Poppins): white "Matrimony" + lilac-outline "for GenZ" chip, right-aligned, no pop sound
+    dict(img="img/00_hook_text.png", at=0, until=("cut", 1), x=540, y=300, sfx=False),
 ]
 BROLL = [
     # dict(src="src/04_scroll.mov", at=("cut", 2), until=("cut", 3), start=0.0, speed=1.0, width=620, y=800, cap_y=1445),
