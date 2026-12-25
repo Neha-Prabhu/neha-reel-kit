@@ -64,3 +64,5 @@
 - Logo/icon stickers for a word (e.g. AI apps on "AI"): `anim="whoosh"` — whoosh up ABOVE her head, left + right, hold ~1.5 s, whoosh out. Not beside her face.
 - Background removal fallback: rembg u2net/isnet fail on low-contrast blurry photos (white cat) and BiRefNet OOMs here -> OpenCV GrabCut seeded with a bright-pixel mask + fg ellipse, largest component, fill holes, feather (boss_prank cat).
 - Face stickers: POPS track=(ax, ay) rides the sticker on her face (faces.json); SFX_GAIN in a spec scales every SFX (boss_prank uses 0.5 — she found 1.0 loud).
+
+- Fonts per reel (from know_your_vibe): spec CAP_FONT = (file in assets/fonts, scale) for normal captions, BIG_FONT for weighted words. Her pick there: Outfit ExtraBold captions + Margarine weighted words; hook Margarine title + Diagramm sub-line.

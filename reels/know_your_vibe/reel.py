@@ -65,7 +65,7 @@ INTRO = None                     # optional intro card, e.g.:
 HOOK_END = ("cut", 1)            # text hook "Matrimony / for GenZ" clears at the cut into line 2
 
 POPS = [
-    # text hook (site theme, Poppins): white "Matrimony" + lilac-outline "for GenZ" chip, right-aligned, no pop sound
+    # text hook: white Margarine "Matrimony" + Diagramm "for GenZ" in a lilac-outline chip, right-aligned, no pop sound
     dict(img="img/00_hook_text.png", at=0, until=("cut", 1), x=540, y=300, sfx=False),
     # report screenshot (vibe identity card, status bar + CTA/browser bar cropped) lands on "this", stays to the end
     dict(img="img/21_report_identity_crop.png", at=("w", 21, "this"), until=999, x=850, y=930, w=410, r=28),
@@ -73,6 +73,8 @@ POPS = [
 BROLL = [
     # dict(src="src/04_scroll.mov", at=("cut", 2), until=("cut", 3), start=0.0, speed=1.0, width=620, y=800, cap_y=1445),
 ]
+CAP_FONT = ("Outfit-ExtraBold.ttf", 1.07)      # normal captions
+BIG_FONT = ("Margarine-Regular.ttf", 1.08)     # weighted words (butter)
 WEIGHTED = [   # (line, first word, n words, centre x, centre y)   negative y = one row
     (3, "horoscope?", 1, 540, -1380),
     (5, "core", 2, 540, -1380),
